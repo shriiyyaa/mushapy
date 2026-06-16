@@ -2036,3 +2036,433 @@ button {
   from { opacity: 0; transform: translateX(-50%) translateY(16px) scale(0.9); }
   to { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
 }
+
+/* ===================================================================
+   MUSHAPY BURROW  ·  the cozy hangout world
+   =================================================================== */
+.burrow-stage {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  font-family: 'Outfit', system-ui, sans-serif;
+  background: radial-gradient(120% 120% at 50% 12%, #f1e5d1, #d9c3a1 70%, #c8ad85);
+  transition: background 0.8s ease;
+  animation: fadeIn 0.5s ease both;
+}
+.burrow-stage.is-night {
+  background: radial-gradient(120% 120% at 50% 12%, #3a3258, #241d3a 70%, #181229);
+}
+.burrow-canvas {
+  display: block;
+  image-rendering: auto;
+  border-radius: 18px;
+  box-shadow: 0 26px 70px rgba(50, 32, 14, 0.34);
+}
+
+.burrow-back {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  z-index: 6;
+  font-family: 'Outfit', system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 9px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(120, 90, 60, 0.32);
+  background: rgba(255, 252, 246, 0.82);
+  color: #5a4128;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  transition: background 0.2s ease, transform 0.14s ease;
+}
+.burrow-back:hover { background: #fff; transform: translateY(-1px); }
+
+.burrow-meter {
+  position: absolute;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 14px 7px 10px;
+  border-radius: 999px;
+  background: rgba(255, 252, 246, 0.82);
+  border: 1px solid rgba(120, 90, 60, 0.28);
+  box-shadow: 0 8px 22px rgba(70, 46, 24, 0.16);
+  backdrop-filter: blur(6px);
+}
+.burrow-meter-heart { width: 24px; height: 24px; filter: drop-shadow(0 2px 3px rgba(255, 125, 160, 0.4)); }
+.burrow-meter-track {
+  width: clamp(120px, 22vw, 220px);
+  height: 12px;
+  border-radius: 999px;
+  background: rgba(120, 90, 60, 0.2);
+  overflow: hidden;
+}
+.burrow-meter-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ffb24c, #ff7da0);
+  transition: width 0.5s cubic-bezier(0.2, 0.8, 0.25, 1);
+}
+
+.burrow-top {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  z-index: 6;
+  display: flex;
+  gap: 10px;
+}
+.burrow-icon {
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid rgba(120, 90, 60, 0.3);
+  background: rgba(255, 252, 246, 0.82);
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  transition: transform 0.14s ease, background 0.2s ease;
+}
+.burrow-icon:hover { transform: translateY(-2px); background: #fff; }
+.burrow-icon svg { width: 24px; height: 24px; }
+
+.burrow-dock {
+  position: absolute;
+  bottom: 26px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 6;
+  display: flex;
+  gap: 12px;
+  padding: 10px;
+  border-radius: 22px;
+  background: rgba(255, 252, 246, 0.86);
+  border: 1px solid rgba(120, 90, 60, 0.26);
+  box-shadow: 0 14px 34px rgba(70, 46, 24, 0.22);
+  backdrop-filter: blur(8px);
+}
+.burrow-tool {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  width: 76px;
+  padding: 10px 6px 8px;
+  border-radius: 16px;
+  border: 2px solid transparent;
+  background: transparent;
+  color: #8a6a44;
+  font-family: 'Outfit', system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease, transform 0.14s ease;
+}
+.burrow-tool svg { width: 30px; height: 30px; }
+.burrow-tool:hover { transform: translateY(-2px); }
+.burrow-tool.active {
+  background: linear-gradient(180deg, #ffe6b8, #f5cf86);
+  border-color: #e0a23e;
+  color: #5a3d1a;
+}
+
+.burrow-hint {
+  position: absolute;
+  top: 62px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+  margin: 0;
+  padding: 5px 16px;
+  border-radius: 999px;
+  font-size: 13px;
+  color: #6a4f30;
+  background: rgba(255, 250, 240, 0.55);
+  pointer-events: none;
+}
+.is-night .burrow-back,
+.is-night .burrow-meter,
+.is-night .burrow-icon,
+.is-night .burrow-dock { background: rgba(40, 32, 58, 0.7); border-color: rgba(255, 255, 255, 0.12); color: #efe6d6; }
+.is-night .burrow-tool { color: #cdbce0; }
+.is-night .burrow-tool.active { color: #5a3d1a; }
+.is-night .burrow-hint { color: #d8cde6; background: rgba(30, 24, 48, 0.4); }
+.is-night .burrow-back { color: #efe6d6; }
+
+@media (prefers-reduced-motion: reduce) {
+  .burrow-stage { animation: none; }
+}
+
+/* the garden wears a leafy glade palette */
+.burrow-stage.is-garden { background: radial-gradient(120% 120% at 50% 8%, #d9e6c4, #bcce9e 68%, #a6b985); }
+.burrow-stage.is-garden.is-night { background: radial-gradient(120% 120% at 50% 8%, #2b3e40, #1b2a2e 68%, #131e22); }
+
+.garden-collection {
+  position: absolute;
+  top: 16px;
+  left: 120px;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: rgba(255, 252, 246, 0.82);
+  border: 1px solid rgba(120, 90, 60, 0.28);
+  box-shadow: 0 8px 22px rgba(70, 46, 24, 0.16);
+  backdrop-filter: blur(6px);
+}
+.gc-dot {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: rgba(120, 90, 60, 0.22);
+  box-shadow: inset 0 0 0 1.5px rgba(0, 0, 0, 0.08);
+  transition: background 0.35s ease;
+}
+.gc-count {
+  margin-left: 5px;
+  font-family: 'Outfit', system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: #6a4f30;
+}
+.is-night .garden-collection { background: rgba(40, 40, 34, 0.7); border-color: rgba(255, 255, 255, 0.12); }
+.is-night .gc-dot { background: rgba(255, 255, 255, 0.16); }
+.is-night .gc-count { color: #e6ecd6; }
+
+/* ===================================================================
+   MUSHROOM WORLD  ·  shared chrome (Worlds back + Garden/Forage tabs)
+   =================================================================== */
+.mw-back {
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  z-index: 9;
+  font-family: 'Outfit', system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 9px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(120, 90, 60, 0.32);
+  background: rgba(255, 252, 246, 0.85);
+  color: #5a4128;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  transition: transform 0.14s ease, background 0.2s ease;
+}
+.mw-back:hover { background: #fff; transform: translateY(-1px); }
+.mw-tabs {
+  position: fixed;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 9;
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+  background: rgba(255, 252, 246, 0.85);
+  border: 1px solid rgba(120, 90, 60, 0.28);
+  box-shadow: 0 8px 22px rgba(70, 46, 24, 0.16);
+  backdrop-filter: blur(6px);
+}
+.mw-tab {
+  font-family: 'Outfit', system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  padding: 8px 22px;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: #8a6a44;
+  cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+.mw-tab.active {
+  background: linear-gradient(180deg, #ffe6b8, #f3cf86);
+  color: #5a3d1a;
+}
+
+/* ===================================================================
+   FORAGER'S GUIDE
+   =================================================================== */
+.fg {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-family: 'Outfit', system-ui, sans-serif;
+  background: radial-gradient(120% 120% at 50% 4%, #e3e7c8, #cbc09c 62%, #b1a37c);
+  animation: fadeIn 0.4s ease both;
+  overflow: hidden;
+}
+.fg-hud {
+  position: absolute;
+  top: 60px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.fg-lives { display: inline-flex; gap: 4px; }
+.fg-heart { width: 22px; height: 22px; }
+.fg-heart path { fill: #ff7da0; }
+.fg-heart.gone path { fill: rgba(120, 90, 60, 0.25); }
+.fg-score { font-weight: 800; font-size: 17px; color: #5a4128; }
+.fg-score em { font-style: normal; font-weight: 600; font-size: 13px; color: #8a6a44; }
+.fg-guidebtn {
+  font-family: 'Outfit', system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(120, 90, 60, 0.3);
+  background: rgba(255, 252, 246, 0.8);
+  color: #6a4f30;
+  cursor: pointer;
+}
+.fg-guidebtn:hover { background: #fff; }
+
+.fg-card {
+  width: min(440px, 92vw);
+  background: rgba(255, 251, 244, 0.96);
+  border: 1px solid rgba(120, 90, 60, 0.18);
+  border-radius: 24px;
+  box-shadow: 0 24px 60px rgba(60, 40, 18, 0.26);
+  padding: 18px 22px 22px;
+  text-align: center;
+  animation: fadeIn 0.3s ease both;
+}
+.fg-art-wrap {
+  position: relative;
+  width: 300px;
+  max-width: 100%;
+  height: 260px;
+  margin: 0 auto 6px;
+  border-radius: 18px;
+  overflow: hidden;
+  background: radial-gradient(70% 70% at 50% 64%, #efe6cd, #d9ccaa);
+  display: grid;
+  place-items: center;
+  transition: box-shadow 0.3s ease;
+}
+.fg-art-wrap.good { box-shadow: inset 0 0 0 4px #7fb24a; }
+.fg-art-wrap.bad { box-shadow: inset 0 0 0 4px #d6584e; }
+.fg-photo { width: 100%; height: 100%; object-fit: cover; display: block; }
+.fg-art { animation: floatArt 4s ease-in-out infinite; }
+@keyframes floatArt { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+
+.fg-clue {
+  min-height: 56px;
+  margin: 8px 4px 14px;
+  font-size: 15px;
+  line-height: 1.45;
+  color: #5a4630;
+}
+.fg-actions { display: flex; gap: 12px; }
+.fg-btn {
+  flex: 1;
+  font-family: 'Outfit', system-ui, sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  padding: 14px 10px;
+  border: none;
+  border-radius: 14px;
+  cursor: pointer;
+  transition: transform 0.12s ease, filter 0.2s ease;
+}
+.fg-btn:hover { transform: translateY(-2px); filter: brightness(1.05); }
+.fg-btn.forage { background: linear-gradient(180deg, #8fce62, #6aa543); color: #1f3a12; }
+.fg-btn.leave { background: linear-gradient(180deg, #e7cdbf, #d3a98f); color: #5a3422; }
+
+.fg-reveal { animation: fadeIn 0.25s ease both; }
+.fg-verdict {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 5px 14px;
+  border-radius: 999px;
+}
+.fg-verdict.ok { background: #e3f3d4; color: #3f7a25; }
+.fg-verdict.bad { background: #f7dad6; color: #b23527; }
+.fg-name { margin: 10px 0 4px; font-size: 22px; font-weight: 800; color: #4a3422; }
+.fg-judge { margin: 0 0 8px; font-size: 14px; font-weight: 700; }
+.fg-judge.good { color: #4f8a2e; }
+.fg-judge.bad { color: #c0473b; }
+.fg-fact { margin: 0 6px 16px; font-size: 14px; line-height: 1.45; color: #5a4630; }
+
+.fg-over { text-align: center; }
+.fg-over h2 { margin: 6px 0; font-size: 22px; color: #4a3422; }
+.fg-bigscore { margin: 4px 0; font-size: 52px; font-weight: 900; color: #e0892a; }
+.fg-sub { margin: 0 0 18px; color: #8a6a44; font-size: 14px; }
+
+.fg-disclaimer {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  margin: 0;
+  max-width: 92vw;
+  font-size: 12px;
+  color: #7a6648;
+  background: rgba(255, 250, 240, 0.6);
+  padding: 5px 14px;
+  border-radius: 999px;
+  text-align: center;
+}
+.fg-disclaimer a { color: #8a6a44; text-decoration: underline; }
+
+.fg-guide {
+  position: fixed;
+  inset: 0;
+  z-index: 12;
+  background: rgba(40, 30, 18, 0.5);
+  display: grid;
+  place-items: center;
+  backdrop-filter: blur(3px);
+  animation: fadeIn 0.2s ease both;
+}
+.fg-guide-inner {
+  width: min(640px, 94vw);
+  max-height: 84vh;
+  overflow-y: auto;
+  background: #fdf7ec;
+  border-radius: 22px;
+  padding: 18px 20px 22px;
+  box-shadow: 0 30px 70px rgba(40, 26, 12, 0.4);
+}
+.fg-guide-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.fg-guide-head h2 { margin: 0; font-size: 20px; color: #4a3422; }
+.fg-close { width: 34px; height: 34px; border-radius: 50%; border: none; background: #efe2cc; color: #6a4f30; font-size: 20px; cursor: pointer; }
+.fg-guide-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.fg-gc { display: flex; gap: 10px; padding: 10px; border-radius: 14px; background: #fff; border: 1px solid rgba(120, 90, 60, 0.16); }
+.fg-gc.locked { opacity: 0.6; }
+.fg-gc-swatch { flex: 0 0 auto; width: 26px; height: 26px; border-radius: 50%; background: rgba(120, 90, 60, 0.2); box-shadow: inset 0 0 0 1.5px rgba(0, 0, 0, 0.08); }
+.fg-gc-text { display: flex; flex-direction: column; gap: 2px; text-align: left; }
+.fg-gc-text strong { font-size: 14px; color: #4a3422; }
+.fg-gc-text small { font-size: 11.5px; line-height: 1.35; color: #6a5236; }
+.fg-gc-tag { font-size: 11px; font-weight: 700; }
+.fg-gc-tag.ok { color: #3f7a25; }
+.fg-gc-tag.bad { color: #b23527; }
+
+@media (max-width: 520px) {
+  .fg-guide-grid { grid-template-columns: 1fr; }
+}

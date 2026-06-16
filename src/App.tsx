@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import CapyStory from './story/CapyStory';
+import MushroomWorld from './garden/MushroomWorld';
 import Arcade from './Arcade';
 
 type Where = 'choose' | 'story' | 'arcade';
@@ -123,8 +123,8 @@ function Worlds({ onStory, onArcade }: { onStory: () => void; onArcade: () => vo
       <div className="ws-pages">
         <button type="button" className="ws-half ws-story" onClick={onStory}>
           <CapyMushyArt className="ws-art" />
-          <span className="ws-htitle">Mushapy World</span>
-          <span className="ws-hsub">the love story, in six chapters</span>
+          <span className="ws-htitle">Mushapy Garden</span>
+          <span className="ws-hsub">grow your own glowing mushrooms</span>
           <span className="ws-go">enter ♥</span>
         </button>
         <button type="button" className="ws-half ws-arcade" onClick={onArcade}>
@@ -142,6 +142,6 @@ function Worlds({ onStory, onArcade }: { onStory: () => void; onArcade: () => vo
 export default function App() {
   const [where, setWhere] = useState<Where>('choose');
   if (where === 'arcade') return <Arcade onHome={() => setWhere('choose')} />;
-  if (where === 'story') return <CapyStory onWorlds={() => setWhere('choose')} />;
+  if (where === 'story') return <MushroomWorld onWorlds={() => setWhere('choose')} />;
   return <Worlds onStory={() => setWhere('story')} onArcade={() => setWhere('arcade')} />;
 }

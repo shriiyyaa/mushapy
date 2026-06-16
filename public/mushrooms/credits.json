@@ -1,0 +1,80 @@
+[
+  {
+    "id": "chanterelle",
+    "species": "Cantharellus cibarius",
+    "page": "https://en.wikipedia.org/wiki/Cantharellus_cibarius",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Chanterelle_Cantharellus_cibarius.jpg/960px-Chanterelle_Cantharellus_cibarius.jpg"
+  },
+  {
+    "id": "porcini",
+    "species": "Boletus edulis",
+    "page": "https://en.wikipedia.org/wiki/Boletus_edulis",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/Boletus_edulis_IT.jpg/960px-Boletus_edulis_IT.jpg"
+  },
+  {
+    "id": "morel",
+    "species": "Morchella esculenta",
+    "page": "https://en.wikipedia.org/wiki/Morchella_esculenta",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/Morchella_esculenta_-_DE_-_TH_-_2013-05-01_-_01.JPG/960px-Morchella_esculenta_-_DE_-_TH_-_2013-05-01_-_01.JPG"
+  },
+  {
+    "id": "oyster",
+    "species": "Pleurotus ostreatus",
+    "page": "https://en.wikipedia.org/wiki/Pleurotus_ostreatus",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/Pleurotus_ostreatus_JPG7.jpg/960px-Pleurotus_ostreatus_JPG7.jpg"
+  },
+  {
+    "id": "puffball",
+    "species": "Calvatia gigantea",
+    "page": "https://en.wikipedia.org/wiki/Calvatia_gigantea",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/Giant_Puffball.jpg/960px-Giant_Puffball.jpg"
+  },
+  {
+    "id": "shiitake",
+    "species": "Shiitake",
+    "page": "https://en.wikipedia.org/wiki/Shiitake",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Shiitakegrowing.jpg/960px-Shiitakegrowing.jpg"
+  },
+  {
+    "id": "lionsmane",
+    "species": "Hericium erinaceus",
+    "page": "https://en.wikipedia.org/wiki/Hericium_erinaceus",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/Lion%27s-mane_mushroom_imported_from_iNaturalist_photo_29576097_on_21_March_2024.jpg/960px-Lion%27s-mane_mushroom_imported_from_iNaturalist_photo_29576097_on_21_March_2024.jpg"
+  },
+  {
+    "id": "deathcap",
+    "species": "Amanita phalloides",
+    "page": "https://en.wikipedia.org/wiki/Amanita_phalloides",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/99/Amanita_phalloides_1.JPG/960px-Amanita_phalloides_1.JPG"
+  },
+  {
+    "id": "angel",
+    "species": "Amanita bisporigera",
+    "page": "https://en.wikipedia.org/wiki/Amanita_bisporigera",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Amanita_bisporigera_17932.jpg/960px-Amanita_bisporigera_17932.jpg"
+  },
+  {
+    "id": "flyagaric",
+    "species": "Amanita muscaria",
+    "page": "https://en.wikipedia.org/wiki/Amanita_muscaria",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/3/32/Amanita_muscaria_3_vliegenzwammen_op_rij.jpg"
+  },
+  {
+    "id": "webcap",
+    "species": "Cortinarius rubellus",
+    "page": "https://en.wikipedia.org/wiki/Cortinarius_rubellus",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/7/76/Cortinarius_rubellus_01.jpg"
+  },
+  {
+    "id": "jack",
+    "species": "Omphalotus olearius",
+    "page": "https://en.wikipedia.org/wiki/Omphalotus_olearius",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/Omphalotus_olearius.JPG/960px-Omphalotus_olearius.JPG"
+  },
+  {
+    "id": "maitake",
+    "species": "Grifola frondosa",
+    "page": "https://en.wikipedia.org/wiki/Grifola_frondosa",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Grifola_frondosa_%2829715305790%29.jpg/960px-Grifola_frondosa_%2829715305790%29.jpg"
+  }
+]
